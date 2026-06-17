@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_sky_gradient"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingTop="40dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/weather_greeting"
+                    android:textColor="@color/brand_tertiary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/weather_headline"
+                    android:textColor="@android:color/white"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnCredits"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_logo_circle"
+                android:contentDescription="@string/credits"
+                android:padding="10dp"
+                android:src="@drawable/ic_logo" />
+        </LinearLayout>
+
+        <!-- Zoekbalk -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/editCity"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_white"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="10dp"
+                android:hint="@string/search_city_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:singleLine="true"
+                android:textColor="@color/on_surface"
+                android:textColorHint="@color/on_surface_tertiary"
+                android:textSize="16sp"
+                android:autofillHints="postalAddressLocality" />
+
+            <Button
+                android:id="@+id/btnSearch"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_button_primary"
+                android:minWidth="88dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/search"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Snelle stad-chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chipAmsterdam"
+                    style="@style/SuggestionChip"
+                    android:text="Amsterdam" />
+
+                <TextView
+                    android:id="@+id/chipRotterdam"
+                    style="@style/SuggestionChip"
+                    android:text="Rotterdam" />
+
+                <TextView
+                    android:id="@+id/chipDenHaag"
+                    style="@style/SuggestionChip"
+                    android:text="Den Haag" />
+
+                <TextView
+                    android:id="@+id/chipUtrecht"
+                    style="@style/SuggestionChip"
+                    android:text="Utrecht" />
+
+                <TextView
+                    android:id="@+id/chipGroningen"
+                    style="@style/SuggestionChip"
+                    android:text="Groningen" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Voortgang -->
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="40dp"
+            android:indeterminateTint="@android:color/white"
+            android:visibility="gone" />
+
+        <!-- Empty state -->
+        <LinearLayout
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:alpha="0.7"
+                android:contentDescription="@string/empty_state"
+                android:src="@drawable/ic_cloud"
+                android:tint="@android:color/white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/empty_state"
+                android:textColor="#D9FFFFFF"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Error -->
+        <TextView
+            android:id="@+id/txtError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_error"
+            android:padding="14dp"
+            android:textColor="@color/error"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="Stad niet gevonden." />
+
+        <!-- Resultaat -->
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_glass"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <TextView
+                    android:id="@+id/txtCity"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/white"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    tools:text="Amsterdam, NL" />
+
+                <ImageView
+                    android:id="@+id/imgWeatherIcon"
+                    android:layout_width="160dp"
+                    android:layout_height="160dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/weather_headline"
+                    android:src="@drawable/ic_sun"
+                    tools:src="@drawable/ic_sun" />
+
+                <TextView
+                    android:id="@+id/txtTemperature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/white"
+                    android:textSize="64sp"
+                    android:textStyle="bold"
+                    tools:text="21°C" />
+
+                <TextView
+                    android:id="@+id/txtDescription"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="#E0F2FE"
+                    android:textSize="16sp"
+                    tools:text="Lichte bewolking" />
+
+                <LinearLayout
+                    android:id="@+id/rainBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_badge_dry"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageView
+                        android:id="@+id/imgRainIcon"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_sun" />
+
+                    <TextView
+                        android:id="@+id/txtRainStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:textColor="@android:color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="Het is droog" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:textColor="#D9FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="italic"
+                    tools:text="Huidige temperatuur in Amsterdam is 21 graden Celsius." />
+            </LinearLayout>
+
+            <!-- Metric chips grid -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/MetricChip"
+                    android:layout_marginEnd="6dp">
+
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/feels_like" />
+
+                    <TextView
+                        android:id="@+id/txtFeels"
+                        style="@style/MetricValue"
+                        tools:text="19°C" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/MetricChip"
+                    android:layout_marginStart="6dp">
+
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/wind_speed" />
+
+                    <TextView
+                        android:id="@+id/txtWind"
+                        style="@style/MetricValue"
+                        tools:text="14 km/u" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    style="@style/MetricChip"
+                    android:layout_marginEnd="6dp">
+
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/humidity" />
+
+                    <TextView
+                        android:id="@+id/txtHumidity"
+                        style="@style/MetricValue"
+                        tools:text="68%" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/MetricChip"
+                    android:layout_marginStart="6dp">
+
+                    <TextView
+                        style="@style/MetricLabel"
+                        android:text="@string/pressure" />
+
+                    <TextView
+                        android:id="@+id/txtPressure"
+                        style="@style/MetricValue"
+                        tools:text="1015 hPa" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

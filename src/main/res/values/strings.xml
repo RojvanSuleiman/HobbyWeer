@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weer Deskundigen</string>
+
+    <string name="club_name">Weer Deskundigen Hobbyclub</string>
+    <string name="club_sub">Voorspellers van het Nederlandse weer</string>
+    <string name="developer_name">Rojvan</string>
+
+    <string name="welcome_back">Welkom terug</string>
+    <string name="login_subtitle">Log in om de weergegevens van de club te bekijken.</string>
+    <string name="email">E-mail</string>
+    <string name="email_hint">jij@hobbyclub.nl</string>
+    <string name="password">Wachtwoord</string>
+    <string name="password_hint">Minimaal 4 tekens</string>
+    <string name="confirm_password">Bevestig wachtwoord</string>
+    <string name="confirm_password_hint">Herhaal wachtwoord</string>
+    <string name="login">Inloggen</string>
+    <string name="no_account">Nog geen lid?</string>
+    <string name="register_link">Registreer</string>
+
+    <string name="register_title">Account aanmaken</string>
+    <string name="register_subtitle">Elk e-mailadres kan slechts één keer geregistreerd worden.</string>
+    <string name="register">Registreren</string>
+    <string name="have_account">Al een account?</string>
+    <string name="login_link">Inloggen</string>
+
+    <string name="weather_greeting">Goedemorgen</string>
+    <string name="weather_headline">Het Weer</string>
+    <string name="search_city_hint">Zoek een stad...</string>
+    <string name="search">Zoek</string>
+    <string name="empty_state">Zoek een stad om het weer te bekijken</string>
+    <string name="feels_like">Gevoelstemperatuur</string>
+    <string name="wind_speed">Windsnelheid</string>
+    <string name="humidity">Luchtvochtigheid</string>
+    <string name="pressure">Luchtdruk</string>
+    <string name="credits">Credits</string>
+
+    <string name="credits_title">Over deze app</string>
+    <string name="credits_body">Deze applicatie toont actuele weergegevens vanuit OpenWeatherMap voor leden van onze hobbyclub. Log in om temperatuur, neerslag, wind en luchtvochtigheid voor elke stad ter wereld op te vragen.</string>
+    <string name="developed_by">Ontwikkeld door</string>
+    <string name="weather_source">Weerdata</string>
+    <string name="weather_source_value">OpenWeatherMap (gratis tier)</string>
+    <string name="built_with">Gebouwd met</string>
+    <string name="built_with_value">Android Studio</string>
+    <string name="logged_in_as">Ingelogd als</string>
+    <string name="logout">Uitloggen</string>
+    <string name="back">Terug</string>
+</resources>
